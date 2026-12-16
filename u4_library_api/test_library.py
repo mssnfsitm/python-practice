@@ -30,3 +30,9 @@ def test_book_is_free_at_start(client):
     response = client.get("/books/1")
 
     assert response.json()["borrowed"] is False
+
+
+def test_borrow_missing_book(client):
+    response = client.post("/books/99/borrow")
+
+    assert response.status_code == 404
